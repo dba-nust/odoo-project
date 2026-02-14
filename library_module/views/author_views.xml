@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_author_form" model="ir.ui.view">
+        <field name="name">author.form</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <form string="Author">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="book_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_author_tree" model="ir.ui.view">
+        <field name="name">author.tree</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <tree string="Authors">
+                <field name="name"/>
+                <field name="book_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <menuitem id="menu_library_root" name="Library"/>
+    <menuitem id="menu_author" name="Authors" parent="menu_library_root"/>
+
+    <record id="action_author" model="ir.actions.act_window">
+        <field name="name">Authors</field>
+        <field name="res_model">library.author</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_author_action" name="Authors" parent="menu_author" action="action_author"/>
+</odoo>
